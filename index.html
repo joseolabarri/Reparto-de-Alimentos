@@ -429,14 +429,14 @@
     from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 
   const firebaseConfig = {
-    apiKey: "AIzaSyD031cXy6-sfBWVqq0rvzpEsPvx2pXJLCQ",
-    authDomain: "reparto-de-alimentos.firebaseapp.com",
-    projectId: "reparto-de-alimentos",
-    storageBucket: "reparto-de-alimentos.firebasestorage.app",
-    messagingSenderId: "40472994270",
-    appId: "1:40472994270:web:3a5ae1bae2a490effafd4f"
+    apiKey: "AIzaSyDtLGi9kVXgEbvPtrKzalX-Z84SxdFMYa0",
+    authDomain: "biblioteca-d0b28.firebaseapp.com",
+    projectId: "biblioteca-d0b28",
+    storageBucket: "biblioteca-d0b28.firebasestorage.app",
+    messagingSenderId: "95243939121",
+    appId: "1:95243939121:web:817e06db9d4abe1eb81410"
   };
-  const ALLOWED_UID = "4QU06oLWsWfbocZudin2UmeF70p1";
+  const ALLOWED_EMAIL = "joseolabarriazagra@gmail.com";
   const STREAK_ALERT = 3;
 
   const app = initializeApp(firebaseConfig);
@@ -511,7 +511,7 @@
 
   // ---------- autenticación ----------
   onAuthStateChanged(auth, async user=>{
-    if(user && user.uid===ALLOWED_UID){
+    if(user && (user.email||'').toLowerCase()===ALLOWED_EMAIL){
       $('#loginScreen').classList.add('hidden');
       $('#app').classList.remove('hidden');
       $('#whoEmail').textContent=user.email||'';
@@ -532,10 +532,12 @@
     catch(err){
       const code=err.code||'';
       showLoginError(
-        code.includes('invalid-credential')||code.includes('wrong-password')||code.includes('user-not-found')
+        code.includes('invalid-credential')||code.includes('invalid-login-credentials')||code.includes('wrong-password')||code.includes('user-not-found')||code.includes('invalid-email')
           ? 'Correo o contraseña incorrectos.'
-          : code.includes('too-many-requests') ? 'Demasiados intentos. Espera un momento.'
-          : 'No se ha podido entrar. Revisa la conexión.');
+          : code.includes('too-many-requests') ? 'Demasiados intentos. Espera unos minutos.'
+          : code.includes('api-key') ? 'Error de configuración de la app (clave). Avísame.'
+          : code.includes('network-request-failed') ? 'Sin conexión con el servidor. Revisa tu internet.'
+          : 'No se ha podido entrar ('+ (code||'error desconocido') +').');
     }finally{ btn.disabled=false; btn.textContent='Entrar'; }
   });
   $('#logoutBtn').addEventListener('click',()=>signOut(auth));
