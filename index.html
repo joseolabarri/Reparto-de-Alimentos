@@ -244,6 +244,53 @@
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   .hidden{display:none !important}
 
+  /* ---------- Distribución ---------- */
+  .dist-sub{color:var(--ink-soft);font-size:14.5px;margin:-6px 0 20px}
+  .dist-summary{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+  .pill{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:11px 16px;font-size:14px}
+  .pill b{font-family:'Fraunces',serif;font-weight:600;font-size:18px;margin-right:6px}
+  .dist-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .dist-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+  table.dist{border-collapse:collapse;width:100%;font-size:14px;min-width:760px}
+  table.dist th,table.dist td{padding:7px 9px;border-bottom:1px solid var(--line-soft);text-align:center;vertical-align:middle}
+  table.dist thead th{position:sticky;top:0;background:#FAFAF8;z-index:1;border-bottom:1px solid var(--line);font-weight:600;color:var(--ink-soft);font-size:12.5px;white-space:nowrap}
+  table.dist th.prod,table.dist td.prod{text-align:left;position:sticky;left:0;background:var(--surface);z-index:1;min-width:170px}
+  table.dist thead th.prod{z-index:2;background:#FAFAF8}
+  table.dist td.prod input{width:100%}
+  table.dist .gcol{min-width:62px}
+  table.dist .gcol .gt{display:flex;flex-direction:column;gap:3px;align-items:center}
+  table.dist .gcol .gt .lab{font-size:10px;color:var(--ink-faint);font-weight:500}
+  table.dist input.cell{width:100%;border:1px solid transparent;border-radius:7px;padding:.4em .3em;text-align:center;background:transparent;font-variant-numeric:tabular-nums}
+  table.dist input.cell:hover{border-color:var(--line)}
+  table.dist input.cell:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-tint);background:#fff}
+  table.dist input.tname{border:1px solid transparent;border-radius:7px;padding:.4em .45em;background:transparent;width:100%}
+  table.dist input.tname:hover{border-color:var(--line)}
+  table.dist input.tname:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-tint);background:#fff}
+  table.dist input.ghead{width:46px;border:1px solid var(--line);border-radius:6px;padding:.25em;text-align:center;background:#fff;font-size:12.5px}
+  table.dist td.hay input{width:66px}
+  table.dist td.dar{font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+  table.dist td.saldo{font-variant-numeric:tabular-nums;font-weight:600}
+  table.dist td.saldo.falta{color:var(--danger)}
+  table.dist td.saldo.ok{color:var(--primary)}
+  table.dist td.saldo.exact{color:var(--ink-soft)}
+  table.dist tr.aojo td.dar,table.dist tr.aojo td.saldo{color:var(--ink-faint);font-weight:400}
+  table.dist tr.aojo input.cell{opacity:.35;pointer-events:none}
+  table.dist .rm-row,table.dist .rm-col{color:var(--ink-faint);border:none;background:none;padding:5px;border-radius:7px;line-height:0}
+  table.dist .rm-row:hover,table.dist .rm-col:hover{background:#F7ECEA;color:var(--danger)}
+  table.dist .ojo-wrap{display:flex;align-items:center;justify-content:center}
+  table.dist tfoot td{border-top:1.5px solid var(--line);font-weight:500;background:#FBFBF9}
+  table.dist tfoot td.perp{font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+  table.dist tfoot td.lbl{text-align:left;font-weight:600;color:var(--ink)}
+  .dist-addcol{margin-top:10px}
+  .dist-foot{display:flex;gap:10px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--line-soft)}
+  .dist-foot .spacer{flex:1}
+  .dist-starter{text-align:center;background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:44px 24px}
+  .dist-starter h3{font-family:'Fraunces',serif;font-weight:500;font-size:20px;color:var(--ink);margin-bottom:8px}
+  .dist-starter p{color:var(--ink-soft);margin:0 auto 18px;max-width:46ch}
+  .dist-starter .opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .tag-soft{font-size:12.5px;color:var(--ink-soft);background:var(--line-soft);border-radius:20px;padding:2px 10px}
+  .tag-on{font-size:12.5px;color:var(--primary);background:var(--primary-tint);border-radius:20px;padding:2px 10px;font-weight:600}
+
   @media(max-width:600px){
     .app-root{padding:0 16px 80px}
     .list-row{flex-wrap:wrap}
@@ -288,6 +335,17 @@
 
     .pdf-foot{margin-top:16pt;padding-top:5pt;border-top:.5pt solid #8a8a8a;
       font-size:8pt;color:#555;display:flex;justify-content:space-between}
+
+    /* Distribución (horizontal) */
+    table.pdf-dist{border-collapse:collapse;width:100%;margin-top:8pt;font-size:8.5pt}
+    table.pdf-dist th,table.pdf-dist td{border:.5pt solid #9a9a9a;padding:2.6pt 4pt;text-align:center}
+    table.pdf-dist thead th{background:#ececec;font-weight:700;font-size:8pt}
+    table.pdf-dist th.prod,table.pdf-dist td.prod{text-align:left;white-space:nowrap}
+    table.pdf-dist td.dar{font-weight:700}
+    table.pdf-dist td.saldo.falta{font-weight:700}
+    table.pdf-dist tfoot td{background:#f3f3f3;font-weight:600}
+    table.pdf-dist tfoot td.lbl{text-align:left}
+    .pdf-dist-note{font-size:8pt;color:#555;margin:4pt 0 0}
   }
 </style>
 </head>
@@ -336,6 +394,7 @@
     <nav class="tabs">
       <button class="tab active" data-tab="repartos">Repartos</button>
       <button class="tab" data-tab="personas">Personas</button>
+      <button class="tab" data-tab="distribucion">Distribución</button>
       <button class="tab" data-tab="analisis">Análisis <span class="count hidden" id="tabAlertCount"></span></button>
     </nav>
   </div>
@@ -370,15 +429,14 @@
     from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 
   const firebaseConfig = {
-    apiKey: "AIzaSyDtLGi9kVXgEbvPtrKzalX-Z84SxdFMYa0",
-    authDomain: "biblioteca-d0b28.firebaseapp.com",
-    projectId: "biblioteca-d0b28",
-    storageBucket: "biblioteca-d0b28.firebasestorage.app",
-    messagingSenderId: "95243939121",
-    appId: "1:95243939121:web:817e06db9d4abe1eb81410"
+    apiKey: "AIzaSyD031cXy6-sfBWVqq0rvzpEsPvx2pXJLCQ",
+    authDomain: "reparto-de-alimentos.firebaseapp.com",
+    projectId: "reparto-de-alimentos",
+    storageBucket: "reparto-de-alimentos.firebasestorage.app",
+    messagingSenderId: "40472994270",
+    appId: "1:40472994270:web:3a5ae1bae2a490effafd4f"
   };
-
-  const ALLOWED_UID = "ZIZOg9PALVV2XDNx7OsnOwb74sh1";
+  const ALLOWED_UID = "4QU06oLWsWfbocZudin2UmeF70p1";
   const STREAK_ALERT = 3;
 
   const app = initializeApp(firebaseConfig);
@@ -486,7 +544,8 @@
   async function loadRepartos(){
     const snap=await getDocs(collection(db,'repartos'));
     repartos=snap.docs.map(d=>({
-      fecha:d.id, ausencias:d.data().ausencias||[], noAlta:d.data().noAlta||[], incidencias:d.data().incidencias||''
+      fecha:d.id, ausencias:d.data().ausencias||[], noAlta:d.data().noAlta||[], incidencias:d.data().incidencias||'',
+      distribucion:d.data().distribucion||null
     })).sort((a,b)=>b.fecha.localeCompare(a.fecha));
     refreshDatalist(); updateAlertUI(); render();
   }
@@ -510,6 +569,7 @@
   function render(){
     if(currentTab==='repartos') renderRepartos();
     else if(currentTab==='personas') renderPersonas();
+    else if(currentTab==='distribucion') renderDistribucion();
     else renderAnalisis();
   }
 
@@ -594,10 +654,20 @@
 
       ${r.incidencias?.trim()
         ? `<section class="block"><div class="block-head"><h3>Otras incidencias</h3></div><div class="freetext">${esc(r.incidencias).replace(/\n/g,'<br>')}</div></section>`
-        : ''}`;
+        : ''}
+
+      <section class="block">
+        <div class="block-head"><h3>Distribución de alimentos</h3>${r.distribucion?`<span class="tag">${(r.distribucion.productos||[]).length} productos</span>`:''}</div>
+        ${r.distribucion
+          ? `<p class="muted" style="margin-bottom:12px">${(r.distribucion.grupos||[]).reduce((s,g)=>s+(Number(g.familias)||0),0)} familias · ${(r.distribucion.grupos||[]).reduce((s,g)=>s+(Number(g.familias)||0)*(Number(g.tamano)||0),0)} personas.</p>
+             <button class="btn" id="dDist">Ver / editar distribución</button>`
+          : `<p class="muted" style="margin-bottom:12px">Este mes aún no tiene distribución.</p>
+             <button class="btn" id="dDist">Preparar distribución</button>`}
+      </section>`;
     $('#backBtn').addEventListener('click',renderRepartos);
     $('#dEdit').addEventListener('click',()=>openEditor(fecha));
     $('#dPdf').addEventListener('click',()=>printInforme(fecha));
+    $('#dDist').addEventListener('click',()=>{ currentTab='distribucion'; document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab==='distribucion')); openDistribucion(fecha); });
     $('#dDel').addEventListener('click',()=>delReparto(fecha));
     window.scrollTo({top:0,behavior:'smooth'});
   }
@@ -681,7 +751,13 @@
     if(existe && !confirm('Ya existe un reparto en esa fecha. ¿Reemplazarlo con estos datos?')) return;
     const btn=$('#saveEdit'); btn.disabled=true; btn.textContent='Guardando…';
     try{
-      await setDoc(doc(db,'repartos',fecha),{ausencias,noAlta,incidencias,actualizado:serverTimestamp()});
+      const payload={ausencias,noAlta,incidencias,actualizado:serverTimestamp()};
+      // al renombrar la fecha, conservar la distribución del mes
+      if(editingFecha && editingFecha!==fecha){
+        const old=repartos.find(x=>x.fecha===editingFecha);
+        if(old && old.distribucion) payload.distribucion=old.distribucion;
+      }
+      await setDoc(doc(db,'repartos',fecha),payload,{merge:true});
       if(editingFecha && editingFecha!==fecha) await deleteDoc(doc(db,'repartos',editingFecha));
       editingFecha=null;
       await loadRepartos();
@@ -694,6 +770,245 @@
     try{ await deleteDoc(doc(db,'repartos',fecha)); await loadRepartos(); toast('Reparto eliminado.'); }
     catch(err){ toast('No se ha podido eliminar.'); }
   }
+
+  // ===================== DISTRIBUCIÓN =====================
+  const DIST_TEMPLATE = {"grupos":[{"tamano":1,"familias":8},{"tamano":2,"familias":10},{"tamano":3,"familias":8},{"tamano":4,"familias":8},{"tamano":5,"familias":5},{"tamano":6,"familias":2},{"tamano":9,"familias":1}],"productos":[{"nombre":"Pasta","pack":"1 kilo","hay":108,"aojo":false,"cant":[1,2,3,4,5,6,9]},{"nombre":"Arroz","pack":"1 kilo","hay":123,"aojo":false,"cant":[1,2,3,4,4,6,7]},{"nombre":"Legumbre","pack":"1 kilo","hay":20,"aojo":false,"cant":[0,0,0,1,1,2,2]},{"nombre":"Aceite","pack":"1 litro","hay":49,"aojo":false,"cant":[0,1,1,2,2,2,3]},{"nombre":"Huevos","pack":"Bandejas","hay":22,"aojo":false,"cant":[0,0,0,1,1,2,2]},{"nombre":"Cereales","pack":"Unidad","hay":60,"aojo":false,"cant":[1,1,1,2,2,2,2]},{"nombre":"Leche","pack":"1 litro","hay":264,"aojo":false,"cant":[6,6,6,6,6,6,12]},{"nombre":"Conservas","pack":"Unidad","hay":192,"aojo":false,"cant":[3,4,4,5,6,6,8]},{"nombre":"Yogur de vainilla","pack":"Packs","hay":60,"aojo":false,"cant":[1,1,1,2,2,2,3]},{"nombre":"Tortillas de maíz","pack":"Unidad","hay":88,"aojo":false,"cant":[1,2,2,2,3,3,4]},{"nombre":"Empanados veganos","pack":"Unidad","hay":20,"aojo":false,"cant":[0,0,0,1,1,2,2]},{"nombre":"Caldo de pollo","pack":"Unidad","hay":108,"aojo":false,"cant":[1,2,2,3,4,5,6]},{"nombre":"Pipas","pack":"Unidad","hay":108,"aojo":false,"cant":[1,2,2,3,4,5,6]},{"nombre":"Yakisoba","pack":"Unidad","hay":168,"aojo":false,"cant":[2,3,4,5,6,7,8]},{"nombre":"Leche de avena","pack":"Unidad","hay":42,"aojo":false,"cant":[1,1,1,1,1,1,1]},{"nombre":"Galletas","pack":"Pack","hay":60,"aojo":false,"cant":[1,1,1,2,2,3,3]},{"nombre":"Mermelada","pack":"Unidad","hay":32,"aojo":false,"cant":[0,0,1,1,2,2,2]},{"nombre":"Tomate Frito","pack":"Unidad","hay":72,"aojo":false,"cant":[1,1,2,2,2,3,3]},{"nombre":"Cacao","pack":"Unidad","hay":15,"aojo":false,"cant":[0,0,0,1,1,1,0]},{"nombre":"Bicarbonato y azúcar","pack":"Unidad","hay":18,"aojo":false,"cant":[0,0,0,1,1,1,2]},{"nombre":"Chocolates","pack":"Unidad","hay":null,"aojo":true,"cant":[0,0,0,0,0,0,0]},{"nombre":"Patatas","pack":"Unidad","hay":6,"aojo":true,"cant":[0,0,0,0,0,0,0]}]};
+  let distWork=null; // {fecha, grupos:[{tamano,familias}], productos:[{nombre,pack,hay,aojo,cant:[]}]}
+  const dclone = o => JSON.parse(JSON.stringify(o));
+  const numOr0 = v => { const n=parseFloat(v); return isNaN(n)?0:n; };
+  function fmtN(n){ if(n==null) return '—'; const r=Math.round(n*100)/100; return (Number.isInteger(r)?String(r):r.toFixed(2)).replace('.',','); }
+  function fmtPP(n){ return (Math.round(n*10)/10).toString().replace('.',','); }
+  function darProducto(p,grupos){ if(p.aojo) return null; return grupos.reduce((s,g,i)=>s+numOr0(p.cant[i])*numOr0(g.familias),0); }
+  function distFamilias(grupos){ return (grupos||[]).reduce((s,g)=>s+numOr0(g.familias),0); }
+  function distPersonas(grupos){ return (grupos||[]).reduce((s,g)=>s+numOr0(g.familias)*numOr0(g.tamano),0); }
+  function perPersona(productos,grupos,i){ const t=numOr0(grupos[i].tamano); if(!t) return 0; const it=productos.reduce((s,p)=>s+(p.aojo?0:numOr0(p.cant[i])),0); return it/t; }
+
+  function renderDistribucion(){
+    view.innerHTML=`
+      <div class="view-head"><h2>Distribución</h2>
+        <div class="actions"><button class="btn primary small" id="distNew"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Nueva distribución</button></div>
+      </div>
+      <p class="dist-sub">El reparto de cada mes: cuánto hay, cuántas familias por tamaño y qué recibe cada una. El total a repartir se calcula solo.</p>
+      <div id="distList"></div>`;
+    $('#distNew').addEventListener('click',()=>openDistribucion(null));
+    const list=$('#distList');
+    if(!repartos.length){
+      list.innerHTML=`<div class="empty"><h3>Aún no hay meses</h3><p>Pulsa «Nueva distribución» para empezar una, o crea antes un reparto.</p></div>`;
+      return;
+    }
+    list.innerHTML=`<div class="list">${repartos.map(r=>{
+      const has=!!r.distribucion;
+      return `<div class="list-row" data-f="${r.fecha}">
+        <div class="meta"><div class="date">${fechaLarga(r.fecha)}</div>
+          <div class="stat">${has?`${(r.distribucion.productos||[]).length} productos · ${distFamilias(r.distribucion.grupos)} familias`:'sin distribución'}</div></div>
+        <div class="row-actions">${has?'<span class="tag-on">Guardada</span>':'<span class="tag-soft">Pendiente</span>'}<svg class="icon chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+      </div>`;
+    }).join('')}</div>`;
+    list.querySelectorAll('.list-row').forEach(row=>row.addEventListener('click',()=>openDistribucion(row.dataset.f)));
+  }
+
+  function openDistribucion(fecha){
+    const r = fecha ? repartos.find(x=>x.fecha===fecha) : null;
+    if(r && r.distribucion){ distWork={fecha, grupos:dclone(r.distribucion.grupos||[]), productos:dclone(r.distribucion.productos||[])}; renderDistEditor(); return; }
+    renderDistStarter(fecha);
+  }
+
+  function priorConDist(fecha){
+    const asc=[...repartos].filter(r=>r.distribucion).sort((a,b)=>b.fecha.localeCompare(a.fecha));
+    return asc.find(r=>!fecha || r.fecha<fecha) || asc[0] || null;
+  }
+
+  function renderDistStarter(fecha){
+    const hoy=new Date().toISOString().slice(0,10);
+    const prior=priorConDist(fecha);
+    view.innerHTML=`
+      <button class="btn ghost back" id="distBack"><svg class="icon" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg> Volver</button>
+      <div class="dist-starter">
+        <h3>${fecha?('Distribución · '+fechaLarga(fecha)):'Nueva distribución'}</h3>
+        <p>Elige cómo empezar. Podrás editarlo todo después.</p>
+        ${fecha?'':`<div class="field" style="max-width:220px;margin:0 auto 18px"><label for="distDate">Fecha del reparto</label><input type="date" class="date-input" id="distDate" value="${hoy}" style="width:100%"></div>`}
+        <div class="opts">
+          <button class="btn primary" id="optTpl">Cargar plantilla inicial</button>
+          ${prior?`<button class="btn" id="optDup">Duplicar de ${fechaCorta(prior.fecha)}</button>`:''}
+          <button class="btn" id="optBlank">Empezar en blanco</button>
+        </div>
+      </div>`;
+    $('#distBack').addEventListener('click',renderDistribucion);
+    const getFecha=()=> fecha || ($('#distDate') ? $('#distDate').value : hoy);
+    const start=(grupos,productos)=>{
+      const f=getFecha();
+      if(!f){ toast('Falta la fecha.'); return; }
+      const ex=repartos.find(x=>x.fecha===f);
+      if(ex && ex.distribucion && !confirm(`El ${fechaCorta(f)} ya tiene distribución. ¿Reemplazarla?`)) return;
+      distWork={fecha:f, grupos, productos}; renderDistEditor();
+    };
+    $('#optTpl').addEventListener('click',()=>start(dclone(DIST_TEMPLATE.grupos),dclone(DIST_TEMPLATE.productos)));
+    $('#optBlank').addEventListener('click',()=>start([{tamano:1,familias:0}],[{nombre:'',pack:'Unidad',hay:null,aojo:false,cant:[0]}]));
+    if(prior) $('#optDup').addEventListener('click',()=>start(dclone(prior.distribucion.grupos),dclone(prior.distribucion.productos)));
+  }
+
+  function renderDistEditor(){
+    const g=distWork.grupos, P=distWork.productos;
+    view.innerHTML=`
+      <button class="btn ghost back" id="distBack"><svg class="icon" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg> Volver a distribución</button>
+      <div class="detail-head">
+        <div><div class="detail-date">${fechaLarga(distWork.fecha)}</div>
+          <div class="detail-sub">Distribución de alimentos · Parroquia de Santa Matilde</div></div>
+        <div class="detail-actions">
+          <button class="btn" id="distPdf">Exportar a PDF</button>
+          <button class="btn primary" id="distSave">Guardar</button>
+        </div>
+      </div>
+      <div class="dist-summary">
+        <div class="pill"><b id="distFam">${distFamilias(g)}</b> familias</div>
+        <div class="pill"><b id="distPer">${distPersonas(g)}</b> personas</div>
+        <div class="pill"><b>${P.length}</b> productos</div>
+      </div>
+      <div class="dist-scroll"><table class="dist" id="distTable">
+        <thead><tr>
+          <th class="prod">Producto</th>
+          <th>Pack</th>
+          <th>Hay</th>
+          ${g.map((gr,i)=>`<th class="gcol"><div class="gt">
+            <span class="lab">tamaño</span>
+            <input class="ghead gtam" data-gi="${i}" type="number" min="0" value="${gr.tamano}" title="Tamaño de familia (nº de personas)">
+            <span class="lab">nº familias</span>
+            <input class="ghead gfam" data-gi="${i}" type="number" min="0" value="${gr.familias}" title="Nº de familias de este tamaño">
+            <button class="rm-col" data-rm-g="${i}" title="Quitar tamaño"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+          </div></th>`).join('')}
+          <th>A ojo</th><th>Dar</th><th>Sobra / Falta</th><th></th>
+        </tr></thead>
+        <tbody>
+          ${P.map((p,pi)=>`<tr class="${p.aojo?'aojo':''}" data-pi="${pi}">
+            <td class="prod"><input class="cell pnombre" data-pi="${pi}" value="${esc(p.nombre)}" placeholder="Producto" style="text-align:left"></td>
+            <td><input class="cell ppack" data-pi="${pi}" value="${esc(p.pack||'')}" style="width:76px"></td>
+            <td class="hay"><input class="cell phay" data-pi="${pi}" type="number" min="0" value="${p.hay==null?'':p.hay}"></td>
+            ${g.map((gr,gi)=>`<td><input class="cell pcant" data-pi="${pi}" data-gi="${gi}" type="number" min="0" value="${p.cant[gi]==null?0:p.cant[gi]}"></td>`).join('')}
+            <td><span class="ojo-wrap"><input type="checkbox" class="pojo" data-pi="${pi}" ${p.aojo?'checked':''} title="Repartir a ojo (sin cálculo)"></span></td>
+            <td class="dar" data-dar="${pi}"></td>
+            <td class="saldo" data-saldo="${pi}"></td>
+            <td><button class="rm-row" data-rm-p="${pi}" title="Quitar producto"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></td>
+          </tr>`).join('')}
+        </tbody>
+        <tfoot><tr>
+          <td class="lbl">Por persona</td><td></td><td></td>
+          ${g.map((gr,gi)=>`<td class="perp" data-perp="${gi}"></td>`).join('')}
+          <td></td><td></td><td></td><td></td>
+        </tr></tfoot>
+      </table></div>
+      <div class="dist-addcol">
+        <button class="btn small" id="addProd">+ Añadir producto</button>
+        <button class="btn small" id="addGrupo">+ Añadir tamaño de familia</button>
+      </div>`;
+
+    $('#distBack').addEventListener('click',renderDistribucion);
+    $('#distSave').addEventListener('click',saveDistribucion);
+    $('#distPdf').addEventListener('click',()=>printDistribucion(distWork));
+    $('#addProd').addEventListener('click',()=>{ distWork.productos.push({nombre:'',pack:'Unidad',hay:null,aojo:false,cant:distWork.grupos.map(()=>0)}); renderDistEditor(); });
+    $('#addGrupo').addEventListener('click',()=>{ distWork.grupos.push({tamano:0,familias:0}); distWork.productos.forEach(p=>p.cant.push(0)); renderDistEditor(); });
+
+    const tbl=$('#distTable');
+    tbl.addEventListener('input',e=>{
+      const t=e.target, pi=+t.dataset.pi, gi=+t.dataset.gi;
+      if(t.classList.contains('pnombre')) distWork.productos[pi].nombre=t.value;
+      else if(t.classList.contains('ppack')) distWork.productos[pi].pack=t.value;
+      else if(t.classList.contains('phay')) distWork.productos[pi].hay = t.value===''?null:numOr0(t.value);
+      else if(t.classList.contains('pcant')) distWork.productos[pi].cant[gi]=numOr0(t.value);
+      else if(t.classList.contains('gtam')) distWork.grupos[gi].tamano=numOr0(t.value);
+      else if(t.classList.contains('gfam')) distWork.grupos[gi].familias=numOr0(t.value);
+      else return;
+      recomputeDist();
+    });
+    tbl.addEventListener('change',e=>{ if(e.target.classList.contains('pojo')){ distWork.productos[+e.target.dataset.pi].aojo=e.target.checked; renderDistEditor(); } });
+    tbl.addEventListener('click',e=>{
+      const rp=e.target.closest('[data-rm-p]'); if(rp){ distWork.productos.splice(+rp.dataset.rmP,1); renderDistEditor(); return; }
+      const rg=e.target.closest('[data-rm-g]'); if(rg){ const gi=+rg.dataset.rmG; if(distWork.grupos.length<=1){ toast('Debe quedar al menos un tamaño.'); return; } distWork.grupos.splice(gi,1); distWork.productos.forEach(p=>p.cant.splice(gi,1)); renderDistEditor(); return; }
+    });
+    recomputeDist();
+  }
+
+  function recomputeDist(){
+    const g=distWork.grupos, P=distWork.productos;
+    P.forEach((p,pi)=>{
+      const dar=darProducto(p,g);
+      const dcell=view.querySelector(`[data-dar="${pi}"]`), scell=view.querySelector(`[data-saldo="${pi}"]`);
+      if(!dcell||!scell) return;
+      if(p.aojo){ dcell.textContent='A ojo'; scell.textContent='—'; scell.className='saldo exact'; return; }
+      dcell.textContent=fmtN(dar);
+      if(p.hay==null){ scell.textContent='—'; scell.className='saldo exact'; return; }
+      const d=numOr0(p.hay)-dar;
+      scell.textContent=(d>0?'+':'')+fmtN(d);
+      scell.className='saldo '+(d<0?'falta':d>0?'ok':'exact');
+    });
+    g.forEach((gr,gi)=>{ const c=view.querySelector(`[data-perp="${gi}"]`); if(c) c.textContent=fmtPP(perPersona(P,g,gi)); });
+    const f=view.querySelector('#distFam'), pe=view.querySelector('#distPer');
+    if(f) f.textContent=distFamilias(g); if(pe) pe.textContent=distPersonas(g);
+  }
+
+  async function saveDistribucion(){
+    const fecha=distWork.fecha;
+    const grupos=distWork.grupos.map(g=>({tamano:numOr0(g.tamano),familias:numOr0(g.familias)}));
+    const productos=distWork.productos.filter(p=>p.nombre.trim()).map(p=>({
+      nombre:p.nombre.trim(), pack:(p.pack||'').trim(), hay:(p.hay==null?null:numOr0(p.hay)),
+      aojo:!!p.aojo, cant:grupos.map((_,i)=>numOr0(p.cant[i]))
+    }));
+    const btn=$('#distSave'); btn.disabled=true; btn.textContent='Guardando…';
+    try{
+      await setDoc(doc(db,'repartos',fecha),{distribucion:{grupos,productos},actualizado:serverTimestamp()},{merge:true});
+      await loadRepartos();
+      currentTab='distribucion';
+      openDistribucion(fecha);
+      toast('Distribución guardada.');
+    }catch(err){ btn.disabled=false; btn.textContent='Guardar'; toast('No se ha podido guardar. Revisa la conexión.'); }
+  }
+
+  // ---- PDF distribución (horizontal, escala de grises) ----
+  function setOrientation(landscape){
+    let s=document.getElementById('pageOrient');
+    if(!s){ s=document.createElement('style'); s.id='pageOrient'; document.head.appendChild(s); }
+    s.textContent = landscape ? '@media print{@page{size:A4 landscape;margin:11mm 12mm}}' : '';
+  }
+  window.addEventListener('afterprint',()=>setOrientation(false));
+
+  function printDistribucion(data){
+    const g=data.grupos||[], P=(data.productos||[]).filter(p=>p.nombre.trim());
+    const rows=P.map(p=>{
+      const dar=darProducto(p,g);
+      let saldo='—', scls='';
+      if(!p.aojo && p.hay!=null){ const d=numOr0(p.hay)-dar; saldo=(d>0?'+':'')+fmtN(d); scls=d<0?'falta':''; }
+      return `<tr>
+        <td class="prod">${esc(p.nombre)}${p.pack?` <span style="color:#777">(${esc(p.pack)})</span>`:''}</td>
+        <td>${p.hay==null?'—':fmtN(p.hay)}</td>
+        ${g.map((gr,i)=>`<td>${p.aojo?'·':(p.cant[i]?fmtN(p.cant[i]):'')}</td>`).join('')}
+        <td class="dar">${p.aojo?'A ojo':fmtN(dar)}</td>
+        <td class="saldo ${scls}">${saldo}</td>
+      </tr>`;
+    }).join('');
+    $('#printArea').innerHTML=`
+      <div class="pdf-head">
+        <div class="org">Parroquia de Santa Matilde</div>
+        <div class="ttl">Distribución de alimentos</div>
+        <div class="meta">Reparto de ${fechaLarga(data.fecha)} · ${distFamilias(g)} familias · ${distPersonas(g)} personas</div>
+      </div>
+      <table class="pdf-dist">
+        <thead><tr>
+          <th class="prod">Producto</th><th>Hay</th>
+          ${g.map(gr=>`<th>Fam. ${fmtN(gr.tamano)}<br><span style="font-weight:400">(${fmtN(gr.familias)})</span></th>`).join('')}
+          <th>Dar</th><th>Saldo</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+        <tfoot><tr>
+          <td class="lbl">Por persona</td><td></td>
+          ${g.map((gr,i)=>`<td>${fmtPP(perPersona(P,g,i))}</td>`).join('')}
+          <td></td><td></td>
+        </tr></tfoot>
+      </table>
+      <p class="pdf-dist-note">En cada columna de tamaño de familia: arriba el tamaño y, entre paréntesis, cuántas familias hay de ese tamaño. Las cifras de cada fila son lo que recibe una familia. «Dar» es el total necesario; «Saldo» es lo que hay menos lo que se da.</p>
+      <div class="pdf-foot"><span>Parroquia de Santa Matilde · Registro de repartos</span><span>Generado el ${fechaCorta(new Date().toISOString().slice(0,10))}</span></div>`;
+    setOrientation(true);
+    window.print();
+  }
+
 
   // ---------- vista: PERSONAS ----------
   let personaSel={key:'',display:'',from:'',to:''};
